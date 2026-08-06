@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Challenge Quiz</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#001f5c,#0066cc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    width:500px;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+h1{
+    color:#003366;
+}
+
+#question{
+    font-size:22px;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+.option{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    background:#e6f2ff;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.option:hover{
+    background:#99ccff;
+}
+
+#result{
+    font-size:18px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+#nextBtn,#restartBtn{
+    margin-top:20px;
+    padding:10px 20px;
+    background:#003366;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    display:none;
+}
+
+#nextBtn:hover,#restartBtn:hover{
+    background:#0059b3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏆 Knowledge Challenge Quiz</h1>
+
+<div id="question"></div>
+
+<div id="options"></div>
+
+<div id="result"></div>
+
+<button id="nextBtn">Next Question</button>
+<button id="restartBtn">Restart Quiz</button>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+question:"1. What is the capital of India?",
+options:["Mumbai","New Delhi","Chennai","Kolkata"],
+answer:"New Delhi"
+},
+
+{
+question:"2. Which language is used to create web pages?",
+options:["Java","Python","HTML","C"],
+answer:"HTML"
+},
+
+{
+question:"3. Who is known as the Father of Java?",
+options:["James Gosling","Bill Gates","Dennis Ritchie","Guido van Rossum"],
+answer:"James Gosling"
+},
+
+{
+question:"4. Which planet is called the Red Planet?",
+options:["Earth","Mars","Venus","Jupiter"],
+answer:"Mars"
+},
+
+{
+question:"5. Which data structure follows FIFO?",
+options:["Stack","Queue","Tree","Graph"],
+answer:"Queue"
+}
+
+];
+
+let current=0;
+let score=0;
+
+const question=document.getElementById("question");
+const options=document.getElementById("options");
+const result=document.getElementById("result");
+const nextBtn=document.getElementById("nextBtn");
+const restartBtn=document.getElementById("restartBtn");
+
+function loadQuestion(){
+
+result.innerHTML="";
+nextBtn.style.display="none";
+
+question.innerHTML=quiz[current].question;
+
+options.innerHTML="";
+
+quiz[current].options.forEach(option=>{
+
+const btn=document.createElement("button");
+
+btn.innerHTML=option;
+
+btn.className="option";
+
+btn.onclick=function(){
+
+checkAnswer(option);
+
+};
+
+options.appendChild(btn);
+
+});
+
+}
+
+function checkAnswer(selected){
+
+const correct=quiz[current].answer;
+
+const buttons=document.querySelectorAll(".option");
+
+buttons.forEach(btn=>btn.disabled=true);
+
+if(selected===correct){
+
+result.innerHTML="✅ Correct Answer";
+
+result.style.color="green";
+
+score++;
+
+}else{
+
+result.innerHTML="❌ Wrong! Correct Answer: "+correct;
+
+result.style.color="red";
+
+}
+
+nextBtn.style.display="inline-block";
+
+}
+
+nextBtn.onclick=function(){
+
+current++;
+
+if(current<quiz.length){
+
+loadQuestion();
+
+}else{
+
+showScore();
+
+}
+
+}
+
+function showScore(){
+
+question.innerHTML="🎉 Quiz Completed!";
+
+options.innerHTML="";
+
+result.innerHTML="Your Score: "+score+" / "+quiz.length;
+
+result.style.color="blue";
+
+nextBtn.style.display="none";
+
+restartBtn.style.display="inline-block";
+
+}
+
+restartBtn.onclick=function(){
+
+current=0;
+
+score=0;
+
+restartBtn.style.display="none";
+
+loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
